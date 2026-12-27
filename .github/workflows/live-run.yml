@@ -1,0 +1,14 @@
+name: live-run
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/live-run.yml", "weather_elt/**", "run_local.py"]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install duckdb requests
+      - run: python run_local.py 2026-12-01 2026-12-02
